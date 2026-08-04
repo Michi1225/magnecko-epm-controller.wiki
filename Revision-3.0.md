@@ -133,3 +133,8 @@ where q is the corresponding q-point, which is 8 for acceleration, 9 for gyrosco
 | 02 | `0x6060` | Operation Modes | `UNSIGNED8` | Selects the requested device operation mode. |
 | 03 | `0x7000` | Magnet Command | `UNSIGNED8` | Command value used to control the magnet. |
 ```
+
+---
+
+# Testing
+## Hot-Plug Controller
