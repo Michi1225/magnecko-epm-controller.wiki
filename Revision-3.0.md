@@ -6,17 +6,33 @@ Besides switching the magnets, the second main role of the foot electronics is t
 ## 9-Axis Inertial Measurement Unit (IMU)
 From the IMU, three separate measurements are read, namely linear acceleration (acceleration without gravity), gyroscope readings, and quaternion readings. All readings are sent as 15-Bit fixed point values, which can be converted into a floating point value with the following formula:\
 
-$$
-x_{float} =  \dfrac{x_{q15}}{1 << q}
-$$
+$x_{float} =  \dfrac{x_{q15}}{2^q}$
 \
 where q is the corresponding q-point, which is 8 for acceleration, 9 for gyroscope and 12 for rotation readings.
 
 ## Coil Temperature Sensor
-
-## Inductive Sensor
+On each EPM, a thermisor is placed on one of the four module coils. In order to avoid overheating of the coils and possible melting and deforming of the module Brackets, it is important to keep this temperature at a reasonable level. A first warning is reported at 65°C. If the temperature rises above 80°C, a fault is reported, which clears itself once the temperature drops below 50°C.
 
 ## Magnetic Field Sensor
+Placed on each of the four modules of the EPM, there is a 3D-magnetic field density sensor, measuring the B-Field in x,y and z directions.
+
+### Force estimation
+Through experiments, an empirical force estimation was derived, based on the measured total amplitudes of the four units. While the data for this empirical model was only gathered from one EPM, it was shown, that the estimation can give a good estimation on the force magnitude under most conditions. However, as this method only takes into account the leakage field, the estimation breaks down under some conditions, most notable after slip-off and re-attach, the estimation reports higher values than actually present.
+
+## Inductive Sensor
+Underneath each of the four modules of each EPM, there is a small inductive sensor element, which measures the resonant frequency as well as the attenuation of a sensing LC element. Each of those four sensors report a value that is proportional to the tanks equivalent inductance and one value that is proportional to the sensor element referred parallel resistance, as can be seen in the figure below:
+
+<img width="1215" height="459" alt="image" src="https://github.com/user-attachments/assets/2454a63a-f312-4b72-9ac7-dba6fe20f020" />
+
+
+As this sensing method is very sensitive to very small relative changes in surface distance and/or conductivity/permeability, it can be used to detect the presence of a surface, however it is most likely not possible to get an absolute force estimation from these sensors themselves. The main use should be surface and slip-off detection, as seen in the figure below:
+
+<img width="1200" height="811" alt="image" src="https://github.com/user-attachments/assets/f1ba5241-c99e-4ee3-b3f9-2ac2f0056c04" />
+
+
+### Force estimation
+This slip off detection can be used to improve the Hall-Effect sensor based force estimate, for example by setting the force to zero (or to a set reduced value) after a slip off was detected until another magnetizing cycle is performed. It might also be possible to delay any magnetization command until a surface is detected, in order to maximize the holding force.
+
 
 ## Multi-zone Time of Flight (ToF) Sensor
 
